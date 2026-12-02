@@ -116,6 +116,17 @@ export default function DocPage() {
     setShareMsg({ ok: true, text: "Shared." });
   }
 
+  async function deleteDoc() {
+    if (!doc || !window.confirm(`Delete "${doc.title}"? This can't be undone.`)) return;
+    // Cancel any pending autosave so we don't try to save a deleted document
+    if (timer.current) clearTimeout(timer.current);
+    pendingHtml.current = null;
+    const res = await fetch(`/api/documents/${id}`, { method: "DELETE" });
+    if (res.ok) { router.push("/"); return; }
+    const data = await res.json().catch(() => ({}));
+    setNotice(data.error ?? `Delete failed (error ${res.status})`);
+  }
+
   if (fatal) {
     return (
       <main className="mx-auto max-w-3xl p-8">
@@ -191,6 +202,15 @@ export default function DocPage() {
                 </li>
               ))}
             </ul>
+          )}
+           {doc.access === "owner" && (
+            <button
+              type="button"
+              onClick={deleteDoc}
+              className="mt-6 w-full rounded border border-red-200 px-3 py-1.5 text-sm text-red-700 hover:bg-red-50"
+            >
+              Delete document
+            </button>
           )}
         </aside>
       </div>
