@@ -1,0 +1,4 @@
+Plain text import test.
+
+This is a second paragraph.
+This line stays in the same paragraph.

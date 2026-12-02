@@ -1,5 +1,6 @@
 "use client";
 
+import ImportButton from "@/components/ImportButton";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -106,7 +107,7 @@ export default function Home() {
         <button onClick={createDoc} className="rounded-lg bg-slate-900 px-4 py-2 text-white hover:bg-slate-700">
           + New document
         </button>
-        {/* Import button goes here (step 10) */}
+        <ImportButton />
       </div>
 
       {error && <p className="mb-4 text-red-600">{error}</p>}
