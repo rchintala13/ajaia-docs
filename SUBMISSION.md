@@ -3,9 +3,9 @@
 ## Links
 
 - **Live app:** https://ajaia-docs-six-lovat.vercel.app
-- **Walkthrough video:** [PASTE LOOM LINK]
-- **Source code:** [PASTE GITHUB REPO URL] (also included as `source-code.zip`)
-- **Google Drive folder:** [PASTE DRIVE LINK]
+- **Walkthrough video:** https://www.loom.com/share/d09f58a4ff9541bf92af79e5e9d4b310
+- **Source code:** https://github.com/rchintala13/ajaia-docs
+- **Google Drive folder:** https://drive.google.com/drive/folders/1WSaIWLeEqmbazCNdPcde82BiM4v7faUr?usp=sharing
 
 ## Test accounts
 
@@ -27,6 +27,17 @@ Mocked sign-in with no passwords: choose a user on the first screen.
 | `video-link.txt` | Walkthrough video URL |
 | `screenshots/` | App screenshots and the unit test run |
 
+## Run locally
+
+```bash
+git clone <repo-url> && cd ajaia-docs
+npm install
+echo 'DATABASE_URL="postgresql://..."' > .env   # any Postgres; Neon free tier works
+npx tsx scripts/setup-db.ts                       # creates tables + seeds Alice, Bob, Carol
+npm run dev                                       # http://localhost:3000
+npm test                                          # 11 unit tests
+```
+
 ## Status
 
 ### Working end to end (local and deployed)
@@ -38,6 +49,7 @@ Mocked sign-in with no passwords: choose a user on the first screen.
 - Access enforced on the server: users without access get a 404
 - Persistence in Postgres (Neon)
 - 11 passing unit tests (`npm test`)
+- Owners can delete documents (shares are removed with them).
 
 ### Incomplete or intentionally out of scope
 
